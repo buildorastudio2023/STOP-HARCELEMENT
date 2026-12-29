@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Informations pratiques sur le harcèlement, les démarches possibles et les services d'aide en France.">
+  <title>Stop Harcèlement — Comprendre, agir, être accompagné</title>
+  <style>
+    :root{
+      color-scheme:light;
+      --bg:#f5f6f8;--paper:#fff;--paper-2:#eef0f3;--ink:#202832;
+      --muted:#626d79;--line:#dfe3e8;--brand:#245b78;--brand-hover:#19465e;
+      --brand-soft:#e8f0f4;--accent:#b85a42;--accent-soft:#f8ece8;
+      --footer:#202b35;--shadow:0 10px 30px rgba(27,39,50,.07);
+      --radius:13px;--width:1120px;--header:70px;
+      --font:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+    }
+    [data-theme="dark"]{
+      color-scheme:dark;--bg:#111820;--paper:#19232d;--paper-2:#202c37;
+      --ink:#edf1f4;--muted:#aab5bf;--line:#33414d;--brand:#8fc2dc;
+      --brand-hover:#b5d8e8;--brand-soft:#203746;--accent:#e49a82;
+      --accent-soft:#3a2927;--footer:#0c1218;--shadow:0 12px 30px rgba(0,0,0,.2)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 18px)}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+    a{color:var(--brand);text-underline-offset:3px}
+    button{font:inherit}
+    :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .skip{position:absolute;z-index:1000;top:-60px;left:12px;padding:10px 14px;background:var(--footer);color:white;border-radius:6px}
+    .skip:focus{top:12px}
+    .wrap{width:min(var(--width),calc(100% - 40px));margin-inline:auto}
+    .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .topbar-inner{height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:780;letter-spacing:-.03em}
+    .brand-symbol{display:grid;place-items:center;width:34px;height:34px;background:var(--brand);color:white;border-radius:9px;font-size:17px}
+    nav{display:flex;align-items:center;gap:5px}
+    nav a{padding:8px 10px;color:var(--muted);font-size:.88rem;text-decoration:none;border-radius:6px}
+    nav a:hover,nav a[aria-current="location"]{background:var(--paper-2);color:var(--ink)}
+    .actions{display:flex;align-items:center;gap:8px}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid var(--line);border-radius:7px;background:var(--paper);color:var(--ink);font-weight:650;font-size:.9rem;text-decoration:none;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+    .button:hover{background:var(--paper-2);border-color:var(--muted)}
+    .button:active{transform:translateY(1px)}
+    .button.primary{background:var(--brand);border-color:var(--brand);color:white}
+    [data-theme="dark"] .button.primary{color:#10202a}
+    .button.primary:hover{background:var(--brand-hover);border-color:var(--brand-hover)}
+    .icon-button{width:39px;height:39px;padding:0}
+    .menu-button{display:none}
+    .hero{padding:76px 0 64px;background:var(--paper);border-bottom:1px solid var(--line)}
+    .hero-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:56px;align-items:center}
+    .kicker{display:inline-block;margin-bottom:14px;color:var(--brand);font-size:.76rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase}
+    h1,h2,h3{line-height:1.2;letter-spacing:-.035em}
+    h1{max-width:760px;margin:0 0 18px;font-size:clamp(2.35rem,5vw,4.1rem);font-weight:760}
+    .lead{max-width:650px;margin:0 0 25px;color:var(--muted);font-size:1.12rem}
+    .hero-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+    .small-note{max-width:620px;margin:0;color:var(--muted);font-size:.82rem}
+    .quick-help{padding:25px 26px;background:var(--footer);color:#f4f6f7;border-radius:var(--radius);box-shadow:var(--shadow)}
+    .quick-help h2{margin:0 0 7px;font-size:1.05rem;letter-spacing:0}
+    .quick-help>p{margin:0 0 12px;color:#b9c3cb;font-size:.84rem}
+    .quick-link{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:13px 0;border-top:1px solid #ffffff20;color:white;text-decoration:none}
+    .quick-link strong{font-size:1.45rem;letter-spacing:-.03em}
+    .quick-link span{max-width:170px;color:#c5cdd3;text-align:right;font-size:.8rem;line-height:1.35}
+    .section{padding:76px 0;border-bottom:1px solid var(--line)}
+    .section.paper{background:var(--paper)}
+    .section-heading{max-width:700px;margin-bottom:32px}
+    .section-heading .kicker{margin-bottom:9px}
+    h2{margin:0 0 10px;font-size:clamp(1.75rem,3vw,2.45rem)}
+    .section-heading p{margin:0;color:var(--muted);font-size:1.02rem}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{min-width:0;padding:23px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 2px 7px #17212b08}
+    .paper .card{background:var(--bg)}
+    .card h3{margin:0 0 9px;font-size:1.13rem;letter-spacing:-.02em}
+    .card p{margin:0;color:var(--muted);font-size:.93rem}
+    .card-mark{width:34px;height:34px;display:grid;place-items:center;margin-bottom:17px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-weight:800}
+    .tag{display:inline-block;margin-bottom:12px;padding:4px 9px;border-radius:4px;background:var(--brand-soft);color:var(--brand);font-size:.72rem;font-weight:750;letter-spacing:.025em}
+    .tag.warm{background:var(--accent-soft);color:var(--accent)}
+    .steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .step{display:flex;gap:15px;padding:21px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius)}
+    .step-number{flex:0 0 32px;height:32px;display:grid;place-items:center;background:var(--brand);color:white;border-radius:50%;font-weight:750;font-size:.86rem}
+    .step h3{margin:2px 0 7px;font-size:1.02rem}
+    .step p{margin:0;color:var(--muted);font-size:.9rem}
+    .notice{margin-top:17px;padding:17px 19px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:7px;font-size:.91rem}
+    .filters{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+    .filter{padding:8px 13px;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:var(--muted);font-size:.85rem;font-weight:650;cursor:pointer}
+    .filter[aria-pressed=true]{background:var(--footer);border-color:var(--footer);color:white}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .resource-card{display:flex;flex-direction:column;justify-content:space-between}
+    .resource-card .card-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:13px;border-top:1px solid var(--line)}
+    .reading{color:var(--muted);font-size:.77rem}
+    .faq{max-width:850px;display:grid;gap:8px}
+    .faq-item{overflow:hidden;border:1px solid var(--line);border-radius:9px;background:var(--paper)}
+    .faq-question{display:flex;width:100%;align-items:center;justify-content:space-between;gap:18px;padding:17px 19px;border:0;background:none;color:var(--ink);text-align:left;font-weight:680;cursor:pointer}
+    .faq-question:hover{background:var(--paper-2)}
+    .faq-question .plus{font-size:1.25rem;color:var(--brand);transition:transform .18s}
+    .faq-question[aria-expanded=true] .plus{transform:rotate(45deg)}
+    .faq-answer{padding:0 19px 18px;color:var(--muted);font-size:.93rem}
+    .faq-answer[hidden]{display:none}
+    .country-block{margin:8px 0 17px}
+    .country-separator{margin-top:42px;padding-top:27px;border-top:1px solid var(--line)}
+    .country-title{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.025em}
+    .country-description{max-width:760px;margin:0;color:var(--muted);font-size:.92rem}
+    .contact-card{display:flex;flex-direction:column}
+    .contact-card.urgent{border-top:3px solid var(--accent)}
+    .contact-number{display:inline-block;margin:1px 0 8px;color:var(--ink);font-size:2rem;font-weight:800;letter-spacing:-.04em;text-decoration:none}
+    .contact-number:hover{color:var(--brand)}
+    .contact-card .card-meta{margin-top:auto;padding-top:14px;color:var(--muted);font-size:.78rem}
+    .footer{padding:42px 0 25px;background:var(--footer);color:#d9e0e5}
+    .footer-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding-bottom:27px}
+    .footer h2{font-size:1.02rem;letter-spacing:0}
+    .footer p{max-width:610px;margin:0;color:#aeb9c1;font-size:.85rem}
+    .footer-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+    .footer-links a{color:#d9e0e5;font-size:.85rem;text-decoration:none}
+    .footer-links a:hover{text-decoration:underline}
+    .footer-bottom{padding-top:18px;border-top:1px solid #ffffff24;color:#aeb9c1;font-size:.78rem}
+    .studio-credit{padding:16px 0 4px;text-align:center;color:#aeb9c1;font-size:.82rem}
+    .studio-credit a{color:#fff;font-weight:650;text-decoration:none;text-underline-offset:3px}
+    .studio-credit a:hover,.studio-credit a:focus-visible{text-decoration:underline;color:var(--accent)}
+    dialog{width:min(650px,calc(100% - 28px));max-height:85vh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 25px 80px #0005}
+    dialog::backdrop{background:#101820b8;backdrop-filter:blur(3px)}
+    .dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;padding:22px 24px;border-bottom:1px solid var(--line)}
+    .dialog-head h2{font-size:1.35rem;margin:5px 0 0}
+    .dialog-content{padding:20px 24px 25px;color:var(--muted);font-size:.94rem}
+    .dialog-content ul{padding-left:21px}
+    .dialog-content li{margin:7px 0}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:900px){
+      .hero-layout{grid-template-columns:1fr;gap:32px}.quick-help{max-width:620px}
+      nav{display:none;position:absolute;top:var(--header);left:0;right:0;padding:12px 20px 18px;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+      nav.open{display:grid;grid-template-columns:repeat(2,1fr)}
+      nav a{padding:10px}.menu-button{display:inline-flex}
+      .grid,.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(var(--width),calc(100% - 30px))}
+      .hero{padding:53px 0 45px}.section{padding:55px 0}
+      .grid,.grid.two,.steps,.resource-grid,.footer-layout{grid-template-columns:1fr}
+      .brand{font-size:.9rem}.brand-symbol{width:31px;height:31px}
+      .actions{gap:5px}
+      h1{font-size:2.55rem}.lead{font-size:1rem}
+      .quick-help{padding:21px}.footer-layout{gap:25px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+    }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu principal</a>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#accueil"><span class="brand-symbol" aria-hidden="true">S</span><span>STOP HARCÈLEMENT</span></a>
+    <nav id="navigation" aria-label="Navigation principale">
+      <a href="#comprendre">Comprendre</a><a href="#formes">Les formes</a><a href="#preuves">Que faire</a><a href="#ressources">Guides</a><a href="#faq">Questions</a><a href="#aide">Être aidé</a>
+    </nav>
+    <div class="actions">
+      <button class="button icon-button" id="theme-toggle" type="button" aria-label="Activer le mode sombre" title="Changer le thème">◐</button>
+      <button class="button icon-button menu-button" id="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Ouvrir le menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="accueil">
+    <div class="wrap hero-layout">
+      <div>
+        <span class="kicker">Repères et ressources · France</span>
+        <h1>Le harcèlement ne doit pas rester sans réponse.</h1>
+        <p class="lead">Comprendre une situation, savoir quoi conserver et trouver le bon interlocuteur : des informations pratiques pour les personnes concernées, leurs proches et les témoins.</p>
+        <div class="hero-buttons"><a class="button primary" href="#aide">Trouver de l’aide</a><a class="button" href="#comprendre">Comprendre le harcèlement</a></div>
+        <p class="small-note">Vous n’avez pas besoin d’être certain de la qualification juridique des faits pour demander conseil. En cas de danger immédiat, contactez les services d’urgence.</p>
+      </div>
+      <aside class="quick-help" aria-label="Numéros utiles">
+        <h2>Besoin d’aide rapidement ?</h2><p>Quelques contacts utiles en France.</p>
+        <a class="quick-link" href="tel:3018"><strong>3018</strong><span>Harcèlement scolaire et cyberharcèlement</span></a>
+        <a class="quick-link" href="tel:119"><strong>119</strong><span>Enfance en danger</span></a>
+        <a class="quick-link" href="tel:3919"><strong>3919</strong><span>Violences faites aux femmes</span></a>
+        <a class="quick-link" href="tel:112"><strong>112</strong><span>Urgences en Europe</span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="comprendre">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Faire le point</span><h2>Comprendre le harcèlement</h2><p>Le mot « harcèlement » recouvre des situations différentes. La répétition et les effets des agissements sont des repères importants, mais chaque situation doit être examinée dans son contexte.</p></div>
+      <div class="grid">
+        <article class="card"><div class="card-mark">01</div><h3>Des agissements répétés</h3><p>Des paroles, messages, gestes ou comportements qui se reproduisent et finissent par installer un climat hostile ou dégradant.</p></article>
+        <article class="card"><div class="card-mark">02</div><h3>Un rapport de force</h3><p>La personne ciblée peut avoir du mal à faire cesser les faits, notamment face à un groupe, à une autorité ou à une exposition en ligne.</p></article>
+        <article class="card"><div class="card-mark">03</div><h3>Des conséquences réelles</h3><p>La situation peut affecter le bien-être, la dignité, les relations, la scolarité ou les conditions de travail.</p></article>
+      </div>
+      <div class="notice"><strong>À retenir :</strong> une menace, une agression ou une diffusion non consentie de contenu intime peut être grave même si elle ne se répète pas. N’attendez pas que les faits s’accumulent pour demander de l’aide.</div>
+    </div>
+  </section>
+
+  <section class="section paper" id="formes">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Identifier</span><h2>Les formes que cela peut prendre</h2><p>Les situations peuvent se produire dans les lieux d’étude, au travail, dans l’espace public ou sur Internet.</p></div>
+      <div class="grid">
+        <article class="card"><span class="tag">Établissement scolaire</span><h3>Harcèlement scolaire</h3><p>Moqueries répétées, humiliations, mise à l’écart, menaces, violences ou dégradations de matériel dans le cadre scolaire.</p></article>
+        <article class="card"><span class="tag">En ligne</span><h3>Cyberharcèlement</h3><p>Messages hostiles répétés, raids, usurpation d’identité, publication de contenus humiliants ou diffusion non autorisée d’images.</p></article>
+        <article class="card"><span class="tag">Travail</span><h3>Harcèlement au travail</h3><p>Agissements répétés susceptibles de dégrader les conditions de travail, la dignité, les droits ou la santé d’une personne.</p></article>
+        <article class="card"><span class="tag">Espace public</span><h3>Harcèlement de rue</h3><p>Comportements insistants, intimidations, propos sexistes ou suivi non désiré dans la rue et les transports.</p></article>
+        <article class="card"><span class="tag warm">Vie personnelle</span><h3>Harcèlement moral</h3><p>Agissements répétés dans une relation personnelle ou un autre contexte, pouvant porter atteinte aux droits ou à la dignité.</p></article>
+        <article class="card"><span class="tag warm">À distinguer</span><h3>Discrimination</h3><p>Un traitement défavorable fondé sur un critère interdit peut être illégal, même sans répétition. Il existe des recours spécifiques.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="preuves">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Conserver les éléments</span><h2>Préserver des preuves avec prudence</h2><p>Des informations datées et conservées dans leur contexte peuvent faciliter les échanges avec un établissement, un employeur ou un service compétent.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step-number">1</span><div><h3>Garder les éléments d’origine</h3><p>Conservez les messages, courriels et notifications. Évitez de modifier les fichiers ou de supprimer les conversations utiles.</p></div></article>
+        <article class="step"><span class="step-number">2</span><div><h3>Noter le contexte</h3><p>Inscrivez les dates, heures, lieux, comptes concernés et circonstances. Distinguez ce que vous avez vu de ce qui vous a été rapporté.</p></div></article>
+        <article class="step"><span class="step-number">3</span><div><h3>Faire des copies privées</h3><p>Conservez des captures lisibles et, si possible, les liens des publications. Gardez ces éléments dans un espace auquel les personnes concernées n’ont pas accès.</p></div></article>
+        <article class="step"><span class="step-number">4</span><div><h3>Demander conseil</h3><p>Un adulte de confiance, un professionnel, le 3018 ou un service compétent peut vous aider à choisir les démarches adaptées.</p></div></article>
+      </div>
+      <div class="notice"><strong>Important :</strong> ne republiez pas les contenus humiliants pour dénoncer leur auteur. Cela peut amplifier leur diffusion et exposer d’autres personnes.</div>
+    </div>
+  </section>
+
+  <section class="section paper" id="ressources">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Guides pratiques</span><h2>Ressources et conseils</h2><p>Choisissez le sujet qui correspond le mieux à votre situation. Ces fiches donnent des repères généraux et ne remplacent pas un accompagnement adapté.</p></div>
+      <div class="filters" role="group" aria-label="Filtrer les fiches"><button class="filter" data-filter="Tout" aria-pressed="true">Toutes</button><button class="filter" data-filter="Victime" aria-pressed="false">Personne concernée</button><button class="filter" data-filter="Témoin" aria-pressed="false">Témoin</button><button class="filter" data-filter="Parent" aria-pressed="false">Parent / proche</button><button class="filter" data-filter="Démarches" aria-pressed="false">Démarches</button></div>
+      <div class="resource-grid" id="resources-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Questions fréquentes</span><h2>Quelques réponses utiles</h2><p>Des repères pour savoir vers qui se tourner et éviter les idées reçues.</p></div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="section paper" id="aide">
+    <div class="wrap">
+      <div class="section-heading"><span class="kicker">Aide et accompagnement</span><h2>Où demander de l’aide ?</h2><p>Sélectionnez le pays dans lequel vous vous trouvez pour consulter des contacts adaptés. En cas de danger immédiat, contactez les services d’urgence de votre pays.</p></div>
+      <div class="country-block">
+        <h3 class="country-title">France — métropole et outre-mer</h3>
+        <p class="country-description">Les contacts ci-dessous concernent la France métropolitaine, y compris la Corse, ainsi que les territoires ultramarins. La disponibilité de certains dispositifs peut varier selon le territoire : vérifiez leurs modalités sur leurs sites officiels.</p>
+      </div>
+      <div class="grid">
+        <article class="card contact-card"><span class="tag">Harcèlement scolaire</span><a class="contact-number" href="tel:3018">3018</a><h3>Harcèlement et violences numériques</h3><p>Écoute et accompagnement pour les jeunes, les familles et les situations de cyberharcèlement.</p><div class="card-meta">Consultez le site officiel pour les horaires et modalités à jour : <a href="https://www.3018.fr/" target="_blank" rel="noopener noreferrer">3018.fr</a>.</div></article>
+        <article class="card contact-card urgent"><span class="tag warm">Urgence</span><a class="contact-number" href="tel:17">17</a><h3>Police / Gendarmerie</h3><p>À contacter en cas de danger immédiat ou de menace nécessitant une intervention urgente.</p><div class="card-meta">En cas d’impossibilité de parler, le 114 peut être utilisé selon la situation.</div></article>
+        <article class="card contact-card"><span class="tag">Protection de l’enfance</span><a class="contact-number" href="tel:119">119</a><h3>Allô enfance en danger</h3><p>Pour un enfant en danger ou susceptible de l’être, ou pour un adulte inquiet de sa situation.</p><div class="card-meta">Informations officielles : <a href="https://www.allo119.gouv.fr/" target="_blank" rel="noopener noreferrer">allo119.gouv.fr</a>.</div></article>
+        <article class="card contact-card"><span class="tag">Urgence européenne</span><a class="contact-number" href="tel:112">112</a><h3>Numéro d’urgence européen</h3><p>Pour joindre les services d’urgence dans l’Union européenne.</p><div class="card-meta">Gratuit depuis un téléphone fixe ou mobile.</div></article>
+        <article class="card contact-card"><span class="tag">Violences faites aux femmes</span><a class="contact-number" href="tel:3919">3919</a><h3>Violences Femmes Info</h3><p>Écoute, information et orientation pour les femmes victimes de violences et leur entourage.</p><div class="card-meta">Ce n’est pas un numéro d’urgence. Informations : <a href="https://www.solidaritefemmes.org/" target="_blank" rel="noopener noreferrer">solidaritefemmes.org</a>.</div></article>
+        <article class="card contact-card"><span class="tag">Urgence par écrit</span><a class="contact-number" href="https://www.info.urgence114.fr/" target="_blank" rel="noopener noreferrer">114</a><h3>Urgence SMS / application</h3><p>Service d’urgence accessible notamment aux personnes sourdes ou malentendantes et aux personnes qui ne peuvent pas parler.</p><div class="card-meta">Modalités officielles : <a href="https://www.info.urgence114.fr/" target="_blank" rel="noopener noreferrer">info.urgence114.fr</a>.</div></article>
+      </div>
+      <div class="country-block country-separator">
+        <h3 class="country-title">Maroc</h3>
+        <p class="country-description">Pour les enfants et adolescents confrontés à des violences ou à une situation préoccupante.</p>
+      </div>
+      <div class="grid">
+        <article class="card contact-card">
+          <span class="tag">Protection de l’enfance</span>
+          <a class="contact-number" href="tel:2511">2511</a>
+          <h3>Centre d’écoute et de protection de l’enfance</h3>
+          <p>Écoute, réception des signalements et orientation pour les enfants victimes de violence ou en danger. Le service est gratuit et confidentiel.</p>
+          <div class="card-meta">Téléphone : tous les jours de 9 h à 16 h. Signalement en ligne : <a href="https://2511.ma/" target="_blank" rel="noopener noreferrer">2511.ma</a>.</div>
+        </article>
+      </div>
+
+      <div class="country-block country-separator">
+        <h3 class="country-title">Algérie</h3>
+        <p class="country-description">Dispositif national de protection et de promotion de l’enfance.</p>
+      </div>
+      <div class="grid">
+        <article class="card contact-card">
+          <span class="tag">Protection de l’enfance</span>
+          <a class="contact-number" href="tel:1111">1111</a>
+          <h3>Organe national de protection et de promotion de l’enfance</h3>
+          <p>Numéro vert gratuit pour signaler une atteinte aux droits d’un enfant ou une situation dans laquelle sa sécurité, sa santé ou son éducation est menacée.</p>
+          <div class="card-meta">Informations officielles : <a href="https://network.onppe.dz/fr/1111-green-number" target="_blank" rel="noopener noreferrer">ONPPE — numéro vert 1111</a>.</div>
+        </article>
+      </div>
+
+      <div class="country-block country-separator">
+        <h3 class="country-title">Tunisie</h3>
+        <p class="country-description">Numéros verts d’écoute et de signalement concernant les enfants victimes ou témoins de violences.</p>
+      </div>
+      <div class="grid">
+        <article class="card contact-card">
+          <span class="tag">Écoute et accompagnement</span>
+          <a class="contact-number" href="tel:1809">1809</a>
+          <h3>Écoute et assistance psychologique</h3>
+          <p>Numéro vert destiné à l’écoute, à l’assistance psychologique, à l’orientation et au signalement.</p>
+          <div class="card-meta">Informations : <a href="https://www.unicef.org/tunisia/media/8401/file/Les%20SOPs%20FR.pdf.pdf" target="_blank" rel="noopener noreferrer">mécanisme de signalement — UNICEF Tunisie</a>.</div>
+        </article>
+        <article class="card contact-card">
+          <span class="tag">Protection de l’enfance</span>
+          <a class="contact-number" href="tel:192">192</a>
+          <h3>Délégué à la protection de l’enfance</h3>
+          <p>Numéro vert dédié aux signalements destinés aux délégués à la protection de l’enfance.</p>
+          <div class="card-meta">Référence : <a href="https://www.unicef.org/tunisia/media/8401/file/Les%20SOPs%20FR.pdf.pdf" target="_blank" rel="noopener noreferrer">document UNICEF Tunisie</a>.</div>
+        </article>
+      </div>
+
+      <div class="notice"><strong>À savoir :</strong> les horaires, conditions d’accès et modalités de contact peuvent évoluer. Vérifiez les informations sur les sites officiels avant une démarche non urgente.</div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-layout">
+      <div><h2>STOP HARCÈLEMENT</h2><p>Un espace indépendant d’information et d’orientation. Ce site ne constitue pas un service public, ne traite pas les signalements et ne remplace pas l’accompagnement d’un professionnel.</p></div>
+      <div><h2>Explorer le site</h2><div class="footer-links"><a href="#comprendre">Comprendre</a><a href="#formes">Les formes</a><a href="#preuves">Préserver des éléments</a><a href="#ressources">Guides</a><a href="#faq">Questions</a><a href="#aide">Contacts</a></div></div>
+    </div>
+    <div class="footer-bottom">Aucune certification institutionnelle n’est revendiquée. Les informations sont générales : en cas de doute, rapprochez-vous d’un service compétent.</div>
+    <div class="studio-credit">Réalisé par <a href="https://buildorastudio2023.github.io/Store/" target="_blank" rel="noopener noreferrer">Buildora Studio</a></div>
+  </div>
+</footer>
+
+<dialog id="resource-dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><div><span class="tag" id="dialog-category">Fiche pratique</span><h2 id="dialog-title"></h2></div><button class="button" type="button" id="dialog-close">Fermer</button></div>
+  <div class="dialog-content" id="dialog-content"></div>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  // Thème : stockage local facultatif, sans bloquer le site si indisponible.
+  const themeButton = $("#theme-toggle");
+  const themeKey = "stop-harcelement-theme";
+  let storedTheme = null;
+  try { storedTheme = localStorage.getItem(themeKey); } catch (_) {}
+  const initialTheme = storedTheme === "light" || storedTheme === "dark"
+    ? storedTheme
+    : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+  function setTheme(theme, persist = true) {
+    document.documentElement.dataset.theme = theme;
+    themeButton.setAttribute("aria-label", theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre");
+    themeButton.textContent = theme === "dark" ? "☀" : "◐";
+    if (persist) { try { localStorage.setItem(themeKey, theme); } catch (_) {} }
+  }
+  setTheme(initialTheme, false);
+  themeButton.addEventListener("click", () => setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+// Navigation mobile : fermeture après navigation et avec Échap.
+  const menuButton = $("#menu-toggle");
+  const navigation = $("#navigation");
+  function closeMenu() {
+    navigation.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Ouvrir le menu");
+  }
+  menuButton.addEventListener("click", () => {
+    const open = !navigation.classList.contains("open");
+    navigation.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    menuButton.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+  });
+  $$("a", navigation).forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeMenu(); });
+  document.addEventListener("click", event => {
+    if (navigation.classList.contains("open") && !navigation.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+  });
+
+  const resources = [
+    {id:"r1",category:"Victime",time:"3 min",title:"Les premiers réflexes",summary:"Trouver un interlocuteur, se protéger et ne pas rester seul.",body:`<p>Vous pouvez demander de l’aide même si vous ne savez pas comment qualifier les faits. Vous n’avez pas à gérer seul une situation qui vous inquiète.</p><ul><li>Parlez à une personne de confiance : proche, adulte référent, responsable d’établissement ou professionnel.</li><li>Si les faits se produisent en ligne, conservez les éléments utiles puis utilisez les outils de signalement de la plateforme.</li><li>Évitez de répondre aux provocations si cela risque d’aggraver la situation.</li><li>En cas de danger immédiat, appelez le 17 ou le 112.</li></ul><p>Pour le harcèlement scolaire et le cyberharcèlement, le 3018 peut vous conseiller.</p>`},
+    {id:"r2",category:"Victime",time:"3 min",title:"Faire face au cyberharcèlement",summary:"Sécuriser ses comptes, signaler un contenu et préserver les éléments utiles.",body:`<p>Vous pouvez agir progressivement, sans vous mettre davantage en difficulté.</p><ul><li>Vérifiez les paramètres de confidentialité et les personnes autorisées à vous contacter.</li><li>Conservez les messages et liens utiles avant de bloquer ou signaler un compte, lorsque cela peut être fait sans risque.</li><li>Signalez les contenus concernés directement à la plateforme.</li><li>Ne repartagez pas les publications humiliantes, même pour les dénoncer.</li><li>Le 3018 peut vous accompagner dans les situations de cyberharcèlement.</li></ul>`},
+    {id:"r3",category:"Témoin",time:"2 min",title:"Agir quand on est témoin",summary:"Soutenir la personne concernée sans se mettre en danger.",body:`<p>Être témoin ne signifie pas devoir intervenir seul ou prendre un risque.</p><ul><li>Ne relayez pas les moqueries, rumeurs, photos ou messages humiliants.</li><li>Écoutez la personne concernée sans minimiser ce qu’elle raconte.</li><li>Proposez de l’accompagner vers un adulte ou un service compétent.</li><li>Transmettez des faits précis à un interlocuteur responsable, sans diffuser les contenus.</li></ul>`},
+    {id:"r4",category:"Parent",time:"3 min",title:"Accompagner un enfant ou un adolescent",summary:"Écouter, recueillir les faits et prendre contact avec les bons interlocuteurs.",body:`<p>Un enfant peut avoir du mal à parler de ce qu’il traverse. Privilégiez un échange calme, sans reproche ni interrogatoire.</p><ul><li>Écoutez et remerciez-le de vous en avoir parlé.</li><li>Notez les faits concrets et conservez les éléments disponibles.</li><li>Prenez contact avec l’établissement si les faits concernent la scolarité.</li><li>Demandez conseil au 3018. Le 119 peut être contacté si un mineur est en danger ou risque de l’être.</li></ul>`},
+    {id:"r5",category:"Démarches",time:"4 min",title:"Comprendre les démarches possibles",summary:"Savoir à qui s’adresser selon le contexte et la gravité des faits.",body:`<p>Les démarches dépendent du contexte, de l’âge des personnes et de la nature des faits. Il n’est pas nécessaire de déterminer seul leur qualification juridique.</p><ul><li>À l’école : prévenir un adulte de confiance, l’équipe de direction ou les personnels compétents.</li><li>Au travail : conserver les éléments et solliciter les interlocuteurs internes ou externes compétents.</li><li>En ligne : utiliser les outils de signalement de la plateforme et demander conseil au 3018 pour les situations concernées.</li><li>Pour des faits susceptibles de constituer une infraction, vous pouvez demander conseil aux forces de l’ordre ou à un professionnel du droit.</li></ul>`},
+    {id:"r6",category:"Témoin",time:"2 min",title:"Rédiger un témoignage factuel",summary:"Décrire ce que l’on a personnellement vu ou entendu.",body:`<p>Un témoignage est plus utile lorsqu’il distingue clairement les faits observés des suppositions.</p><ul><li>Indiquez la date, l’heure approximative et le lieu ou la plateforme.</li><li>Décrivez ce que vous avez personnellement vu ou entendu.</li><li>Rapportez les paroles exactes uniquement si vous vous en souvenez avec certitude.</li><li>Précisez si d’autres personnes étaient présentes.</li><li>Ne publiez pas le témoignage sur les réseaux sociaux : transmettez-le au bon interlocuteur.</li></ul>`}
+  ];
+
+  const resourceGrid = $("#resources-grid");
+  const dialog = $("#resource-dialog");
+  const dialogTitle = $("#dialog-title");
+  const dialogCategory = $("#dialog-category");
+  const dialogContent = $("#dialog-content");
+  const dialogClose = $("#dialog-close");
+  let lastTrigger = null;
+
+  function renderResources(filter = "Tout") {
+    const list = filter === "Tout" ? resources : resources.filter(item => item.category === filter);
+    resourceGrid.replaceChildren();
+    list.forEach(item => {
+      const article = document.createElement("article");
+      article.className = "card resource-card";
+      const top = document.createElement("div");
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = item.category;
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const summary = document.createElement("p");
+      summary.textContent = item.summary;
+      top.append(tag, title, summary);
+      const bottom = document.createElement("div");
+      bottom.className = "card-bottom";
+      const time = document.createElement("span");
+      time.className = "reading";
+      time.textContent = `Lecture : ${item.time}`;
+      const button = document.createElement("button");
+      button.className = "button";
+      button.type = "button";
+      button.textContent = "Lire la fiche";
+      button.addEventListener("click", () => openResource(item, button));
+      bottom.append(time, button);
+      article.append(top, bottom);
+      resourceGrid.append(article);
+    });
+  }
+
+  function openResource(item, trigger) {
+    lastTrigger = trigger;
+    dialogCategory.textContent = item.category;
+    dialogTitle.textContent = item.title;
+    // Les fiches sont des contenus internes statiques, pas des données saisies par l’utilisateur.
+    dialogContent.innerHTML = item.body;
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else { dialog.setAttribute("open", ""); dialogClose.focus(); }
+  }
+  function closeDialog() {
+    if (typeof dialog.close === "function" && dialog.open) dialog.close();
+    else dialog.removeAttribute("open");
+    if (lastTrigger) lastTrigger.focus();
+  }
+  dialogClose.addEventListener("click", closeDialog);
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) closeDialog();
+  });
+  dialog.addEventListener("close", () => { if (lastTrigger) lastTrigger.focus(); });
+  $$(".filter").forEach(button => button.addEventListener("click", () => {
+    $$(".filter").forEach(other => other.setAttribute("aria-pressed", String(other === button)));
+    renderResources(button.dataset.filter);
+  }));
+  renderResources();
+
+  const faq = [
+    ["Ce site permet-il de déposer un signalement officiel ?","Non. Ce site fournit des informations générales. Il ne reçoit pas de signalement et ne transmet aucune demande. Pour être accompagné, contactez le service adapté à votre situation."],
+    ["Une seule insulte constitue-t-elle forcément du harcèlement ?","La qualification de harcèlement repose généralement sur des agissements répétés, mais un acte isolé peut constituer une autre infraction ou être grave. Il est possible de demander conseil sans attendre."],
+    ["Quand contacter le 3018 ?","Vous pouvez contacter le 3018 pour être conseillé au sujet du harcèlement scolaire ou du cyberharcèlement, que vous soyez jeune, parent ou proche. Vérifiez les modalités actuelles sur le site officiel."],
+    ["Dois-je avoir toutes les preuves avant de demander de l’aide ?","Non. Vous pouvez parler de la situation et demander conseil même si vous n’avez pas encore rassemblé d’éléments. Ne prenez pas de risque pour obtenir une preuve."]
+  ];
+  const faqList = $("#faq-list");
+  faq.forEach(([question, answer], index) => {
+    const item = document.createElement("section");
+    item.className = "faq-item";
+    const button = document.createElement("button");
+    button.className = "faq-question";
+    button.type = "button";
+    button.id = `faq-question-${index}`;
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", `faq-answer-${index}`);
+    const label = document.createElement("span");
+    label.textContent = question;
+    const plus = document.createElement("span");
+    plus.className = "plus";
+    plus.setAttribute("aria-hidden", "true");
+    plus.textContent = "+";
+    const answerBox = document.createElement("div");
+    answerBox.className = "faq-answer";
+    answerBox.id = `faq-answer-${index}`;
+    answerBox.setAttribute("role", "region");
+    answerBox.setAttribute("aria-labelledby", button.id);
+    answerBox.hidden = true;
+    answerBox.textContent = answer;
+    button.append(label, plus);
+    button.addEventListener("click", () => {
+      const expanded = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!expanded));
+      answerBox.hidden = expanded;
+    });
+    item.append(button, answerBox);
+    faqList.append(item);
+  });
+
+  // Mise en évidence simple de la section visible dans la navigation.
+  if ("IntersectionObserver" in window) {
+    const sections = $$("main section[id]");
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          $$("nav a").forEach(link => {
+            if (link.getAttribute("href") === `#${entry.target.id}`) link.setAttribute("aria-current", "location");
+            else link.removeAttribute("aria-current");
+          });
+        }
+      });
+    }, {rootMargin:"-25% 0px -65% 0px"});
+    sections.forEach(section => observer.observe(section));
+  }
+})();
+</script>
+</body>
+</html>
